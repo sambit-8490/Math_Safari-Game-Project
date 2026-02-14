@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 142 35% 16%;
+    --foreground: 42 30% 92%;
+    --card: 42 45% 93%;
+    --card-foreground: 30 40% 18%;
+    --popover: 42 45% 93%;
+    --popover-foreground: 30 40% 18%;
+    --primary: 32 55% 35%;
+    --primary-foreground: 42 35% 95%;
+    --secondary: 198 55% 62%;
+    --secondary-foreground: 200 80% 15%;
+    --muted: 142 15% 25%;
+    --muted-foreground: 142 10% 62%;
+    --accent: 128 48% 40%;
+    --accent-foreground: 128 15% 95%;
+    --destructive: 25 72% 50%;
+    --destructive-foreground: 25 10% 95%;
+    --border: 32 30% 45%;
+    --input: 32 22% 75%;
+    --ring: 128 48% 40%;
+    --radius: 1rem;
+
+    --sidebar-background: 142 35% 16%;
+    --sidebar-foreground: 42 30% 92%;
+    --sidebar-primary: 32 55% 35%;
+    --sidebar-primary-foreground: 42 35% 95%;
+    --sidebar-accent: 128 48% 40%;
+    --sidebar-accent-foreground: 128 15% 95%;
+    --sidebar-border: 32 30% 45%;
+    --sidebar-ring: 128 48% 40%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Fredoka', sans-serif;
+  }
+}
+
+@layer components {
+  .jungle-bg {
+    background: linear-gradient(
+      180deg,
+      hsl(198, 65%, 72%) 0%,
+      hsl(128, 40%, 45%) 40%,
+      hsl(128, 35%, 30%) 70%,  
+    hsl(25, 20%, 20%) 100%   
+    );
+  }
+
+  .wooden-btn {
+    @apply px-8 py-4 rounded-xl font-bold text-lg cursor-pointer;
+    background: linear-gradient(180deg, hsl(32, 55%, 45%) 0%, hsl(32, 55%, 30%) 100%);
+    color: hsl(42, 35%, 95%);
+    border: 3px solid hsl(25, 45%, 22%);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .wooden-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.2);
+  }
+
+  .wooden-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .wooden-btn.correct-btn {
+    background: linear-gradient(180deg, hsl(128, 45%, 45%) 0%, hsl(128, 45%, 32%) 100%);
+    border-color: hsl(128, 50%, 20%);
+  }
+
+  .game-card {
+    @apply rounded-2xl p-6 cursor-pointer;
+    background: hsl(42, 45%, 93%);
+    border: 3px solid hsl(32, 30%, 55%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .game-area {
+    @apply rounded-2xl p-6;
+    background: hsl(42, 50%, 95%);
+    border: 3px solid hsl(32, 30%, 50%);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .option-btn {
+    @apply px-6 py-3 rounded-xl font-bold text-lg cursor-pointer;
+    background: hsl(42, 45%, 90%);
+    border: 3px solid hsl(32, 30%, 60%);
+    color: hsl(30, 40%, 18%);
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover {
+    background: hsl(42, 50%, 85%);
+    transform: scale(1.05);
+  }
+
+  .option-btn.correct {
+    background: hsl(128, 45%, 55%);
+    border-color: hsl(128, 50%, 35%);
+    color: hsl(128, 15%, 95%);
+  }
+
+  .option-btn.wrong {
+    animation: shake 0.3s ease;
+  }
+
+  .wooden-sign {
+    @apply px-6 py-3 rounded-xl font-bold text-center;
+    background: linear-gradient(180deg, hsl(32, 45%, 55%) 0%, hsl(32, 50%, 40%) 100%);
+    color: hsl(42, 35%, 95%);
+    border: 3px solid hsl(25, 45%, 25%);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  }
+
+  .stone {
+    @apply w-14 h-14 rounded-full flex items-center justify-center font-bold text-xl shadow-md;
+    transition: all 0.3s ease;
+  }
+
+  .stone-filled {
+    background: hsl(90, 25%, 45%);
+    color: hsl(42, 35%, 95%);
+  }
+
+  .stone-empty {
+    background: hsl(42, 30%, 88%);
+    border: 3px dashed hsl(32, 30%, 50%);
+    color: hsl(32, 30%, 50%);
+  }
+
+  .stone-glow {
+    box-shadow: 0 0 12px hsl(128, 50%, 45%), 0 0 24px hsl(128, 50%, 45%);
+  }
+
+  .banana-box {
+    @apply w-20 h-20 flex items-center justify-center rounded-xl;
+    background: hsl(42, 40%, 90%);
+    border: 2px solid hsl(32, 30%, 60%);
+  }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s; }
+  .stagger-7 { animation-delay: 0.35s; }
+  .stagger-8 { animation-delay: 0.4s; }
+}

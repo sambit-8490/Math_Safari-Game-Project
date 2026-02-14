@@ -1,0 +1,110 @@
+import { useNavigate } from "react-router-dom";
+
+
+const Index = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen jungle-bg relative overflow-hidden flex flex-col items-center justify-center">
+      {/* Sky clouds */}
+      <svg className="absolute top-6 left-[10%] w-28 h-14 opacity-40 pointer-events-none animate-sway-slow" viewBox="0 0 120 50">
+        <ellipse cx="60" cy="30" rx="50" ry="18" fill="white" />
+        <ellipse cx="40" cy="22" rx="30" ry="14" fill="white" />
+        <ellipse cx="80" cy="24" rx="28" ry="12" fill="white" />
+      </svg>
+      <svg className="absolute top-12 right-[15%] w-20 h-10 opacity-40 pointer-events-none animate-sway" viewBox="0 0 100 40">
+        <ellipse cx="50" cy="25" rx="40" ry="14" fill="white" />
+        <ellipse cx="35" cy="18" rx="25" ry="10" fill="white" />
+      </svg>
+      <svg className="absolute top-20 left-[45%] w-24 h-12 opacity-40 pointer-events-none animate-sway-slow" viewBox="0 0 100 40" style={{ animationDelay: '2s' }}>
+        <ellipse cx="50" cy="25" rx="42" ry="15" fill="white" />
+        <ellipse cx="30" cy="18" rx="22" ry="11" fill="white" />
+        <ellipse cx="70" cy="20" rx="20" ry="10" fill="white" />
+      </svg>
+
+      
+
+      <div className="relative z-10 text-center">
+      {/* Animals on top - owl, toucan, squirrel */}
+        <div className="flex items-end justify-center gap-6 mb-0 opacity-0 animate-fade-in-up">
+          {/* 1 */}
+          <svg className="w-12 h-12 animate-bounce-gentle" style={{ animationDelay: '0.2s' }} viewBox="0 0 48 48">
+            <ellipse cx="24" cy="28" rx="12" ry="14" fill="hsl(30,30%,35%)" />
+            <ellipse cx="24" cy="30" rx="9" ry="10" fill="hsl(30,35%,45%)" />
+            <path d="M14 16 L10 8 L18 14" fill="hsl(30,30%,35%)" />
+            <path d="M34 16 L38 8 L30 14" fill="hsl(30,30%,35%)" />
+            <circle cx="18" cy="22" r="5" fill="white" />
+            <circle cx="30" cy="22" r="5" fill="white" />
+            <circle cx="18" cy="22" r="3" fill="hsl(42,60%,40%)" />
+            <circle cx="30" cy="22" r="3" fill="hsl(42,60%,40%)" />
+            <circle cx="18" cy="22" r="1.5" fill="hsl(0,0%,10%)" />
+            <circle cx="30" cy="22" r="1.5" fill="hsl(0,0%,10%)" />
+            <path d="M22 27 L24 31 L26 27" fill="hsl(32,60%,45%)" />
+            <path d="M18 42 L14 46 M18 42 L18 46 M18 42 L22 46" stroke="hsl(32,45%,35%)" strokeWidth="1.5" fill="none" />
+            <path d="M30 42 L26 46 M30 42 L30 46 M30 42 L34 46" stroke="hsl(32,45%,35%)" strokeWidth="1.5" fill="none" />
+          </svg>
+          {/* 2 */}
+          <svg className="w-11 h-11 animate-bounce-gentle" style={{ animationDelay: '0.8s' }} viewBox="0 0 44 44">
+            <ellipse cx="22" cy="26" rx="9" ry="12" fill="hsl(0,0%,15%)" />
+            <ellipse cx="22" cy="28" rx="6" ry="7" fill="hsl(0,0%,20%)" />
+            <circle cx="22" cy="14" r="8" fill="hsl(0,0%,15%)" />
+            <circle cx="18" cy="12" r="2.5" fill="white" />
+            <circle cx="18.5" cy="12" r="1.5" fill="hsl(0,0%,10%)" />
+            <path d="M26 14 L40 12 L38 18 Z" fill="hsl(32,70%,50%)" />
+            <path d="M26 14 L38 16 L38 18 Z" fill="hsl(25,65%,40%)" />
+            <ellipse cx="22" cy="30" rx="4" ry="3" fill="hsl(42,70%,55%)" />
+            <path d="M18 38 L16 42 M26 38 L28 42" stroke="hsl(32,45%,30%)" strokeWidth="1.5" fill="none" />
+          </svg>
+          {/* 3 */}
+          <svg className="w-11 h-11 animate-bounce-gentle" style={{ animationDelay: '0.5s' }} viewBox="0 0 44 44">
+            <ellipse cx="22" cy="28" rx="8" ry="10" fill="hsl(25,45%,40%)" />
+            <ellipse cx="22" cy="30" rx="5" ry="6" fill="hsl(25,50%,55%)" />
+            <circle cx="22" cy="16" r="8" fill="hsl(25,45%,42%)" />
+            <circle cx="22" cy="18" r="5" fill="hsl(25,50%,58%)" />
+            <path d="M15 12 L12 5 L18 10" fill="hsl(25,45%,42%)" />
+            <path d="M29 12 L32 5 L26 10" fill="hsl(25,45%,42%)" />
+            <circle cx="19" cy="15" r="2" fill="hsl(0,0%,12%)" />
+            <circle cx="25" cy="15" r="2" fill="hsl(0,0%,12%)" />
+            <circle cx="19.5" cy="14.5" r="0.8" fill="white" />
+            <circle cx="25.5" cy="14.5" r="0.8" fill="white" />
+            <circle cx="22" cy="19" r="1.2" fill="hsl(0,0%,15%)" />
+            <path d="M30 28 Q40 20 38 12 Q36 8 32 12 Q34 18 28 24" fill="hsl(25,45%,38%)" />
+            <ellipse cx="18" cy="38" rx="4" ry="2.5" fill="hsl(25,40%,35%)" />
+            <ellipse cx="26" cy="38" rx="4" ry="2.5" fill="hsl(25,40%,35%)" />
+          </svg>
+        </div>
+
+        {/*title */}
+        <div className="wooden-sign text-3xl md:text-5xl px-8 md:px-16 py-6 leading-tight opacity-0 animate-fade-in-up stagger-1">
+          Jungle Math<br />Adventure
+        </div>
+
+        {/* Frog below sign */}
+        <svg className="mx-auto my-4 w-20 h-20 opacity-0 animate-fade-in-up stagger-2" viewBox="0 0 80 80">
+            <ellipse cx="40" cy="50" rx="22" ry="18" fill="hsl(128,55%,38%)" />
+            <ellipse cx="40" cy="54" rx="15" ry="11" fill="hsl(128,45%,52%)" />
+            <circle cx="28" cy="32" r="8" fill="hsl(128,50%,42%)" />
+            <circle cx="52" cy="32" r="8" fill="hsl(128,50%,42%)" />
+            <circle cx="28" cy="30" r="4" fill="hsl(0,0%,15%)" />
+            <circle cx="52" cy="30" r="4" fill="hsl(0,0%,15%)" />
+            <circle cx="29.5" cy="29" r="1.5" fill="white" />
+            <circle cx="53.5" cy="29" r="1.5" fill="white" />
+            <path d="M30 55 Q40 62 50 55" stroke="hsl(0,0%,18%)" strokeWidth="1.5" fill="none" />
+
+            {/* Legs - same green as face */}
+            <ellipse cx="22" cy="65" rx="8" ry="4" fill="hsl(128,55%,38%)" />
+            <ellipse cx="58" cy="65" rx="8" ry="4" fill="hsl(128,55%,38%)" />
+            <path d="M20 56 Q10 62 14 70 Q18 74 24 68" fill="hsl(128,55%,38%)" />
+            <path d="M60 56 Q70 62 66 70 Q62 74 56 68" fill="hsl(128,55%,38%)" />
+        </svg>
+
+
+        <button onClick={() => navigate('/games')} className="wooden-btn text-xl md:text-2xl opacity-0 animate-fade-in-up stagger-3">
+          Start Playing
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
