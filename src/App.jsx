@@ -8,6 +8,8 @@ import JungleTrain from "./JungleTrain";
 import MissingNumber from "./MissingNumber";
 import CompareGame from "./CompareGame";
 import NumberPath from "./NumberPath";
+import NumberTracing from "./NumberTracing";
+import NotFound from "./NotFound";
 
 const App = () => (
   <BrowserRouter>
@@ -21,6 +23,8 @@ const App = () => (
        <Route path="/games/missing" element={<MissingNumber />} />
        <Route path="/games/compare" element={<CompareGame />} />
        <Route path="/games/number-path" element={<NumberPath />} />
+       <Route path="/games/tracing" element={<NumberTracing />} />
+       <Route path="*" element={<NotFound />} />
 
     </Routes>
   </BrowserRouter>
