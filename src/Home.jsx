@@ -3,6 +3,7 @@ import Firefly from "./components/Firefly";
 import FlyingCrow from "./components/FlyingCrow";
 import FlyingButterfly from "./components/FlyingButterfly";
 import Flower from "./components/Flower";
+import JungleTrees from "./components/JungleTrees";
 
 
 const Index = () => {
@@ -45,6 +46,8 @@ const Index = () => {
       <FlyingButterfly x="75%" y="25%" delay="1s" hue={280} />
       <FlyingButterfly x="80%" y="35%" delay="3s" hue={48} />
 
+      <JungleTrees />    
+
       {/* Ground with grass */}
       <div className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none" style={{ background: 'linear-gradient(0deg, hsl(90,28%,22%) 0%, hsl(90,25%,28%) 40%, hsl(90,22%,32%) 70%, transparent 100%)' }} />
       <svg className="absolute bottom-0 left-0 right-0 h-10 w-full pointer-events-none" viewBox="0 0 400 30" preserveAspectRatio="none">
@@ -56,6 +59,7 @@ const Index = () => {
           </g>
         ))}
       </svg>
+
 
       {/* Many flowers in the grass */}
       <Flower x={3} hue={48} size={28} />
@@ -82,7 +86,6 @@ const Index = () => {
       <Flower x={87} hue={48} size={24} />
       <Flower x={91} hue={340} size={22} />
       <Flower x={95} hue={198} size={26} />
-
 
 
       <div className="relative z-10 text-center">
