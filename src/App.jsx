@@ -6,7 +6,7 @@ import AdditionGame from "./AdditionGame";
 import SubtractionGame from "./SubtractionGame";
 import JungleTrain from "./JungleTrain";
 import MissingNumber from "./MissingNumber";
-
+import CompareGame from "./CompareGame";
 
 const App = () => (
   <BrowserRouter>
@@ -18,6 +18,7 @@ const App = () => (
        <Route path="/games/subtraction" element={<SubtractionGame />} />
        <Route path="/games/train" element={<JungleTrain />} />
        <Route path="/games/missing" element={<MissingNumber />} />
+       <Route path="/games/compare" element={<CompareGame />} />
 
     </Routes>
   </BrowserRouter>
