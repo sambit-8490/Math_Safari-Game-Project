@@ -1,5 +1,6 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import JungleLayout from "./components/JungleLayout";
+import { fetchLevel, updateLevel } from "./utils/levelApi";
 
 const Monkey = ({ x, y }) => (
   <g transform={`translate(${x},${y})`}>
@@ -25,44 +26,130 @@ const Monkey = ({ x, y }) => (
   </g>
 );
 
-const generateProblem = () => {
-  const a = Math.floor(Math.random() * 5) + 1;
-  const b = Math.floor(Math.random() * 5) + 1;
+const generateProblem = (maxNumber) => {
+  const a = Math.floor(Math.random() * maxNumber) + 1;
+  const b = Math.floor(Math.random() * maxNumber) + 1;
   const answer = a + b;
   const opts = new Set([answer]);
-  while (opts.size < 3) opts.add(Math.floor(Math.random() * 10) + 1);
+  const maxOption = maxNumber * 2;
+  while (opts.size < 3) opts.add(Math.floor(Math.random() * maxOption) + 1);
   return { a, b, answer, options: Array.from(opts).sort(() => Math.random() - 0.5) };
 };
 
 const AdditionGame = () => {
-  const [problem, setProblem] = useState(generateProblem());
+  const [level, setLevel] = useState(1);
+  const [showLevelUp, setShowLevelUp] = useState(null);
+  const [answers, setAnswers] = useState([]);
+  const [problem, setProblem] = useState(() => generateProblem(5));
   const [selected, setSelected] = useState(null);
   const [correct, setCorrect] = useState(null);
   const [grouped, setGrouped] = useState(false);
 
+  const levelRef = useRef(1);
+  useEffect(() => {
+    levelRef.current = level;
+  }, [level]);
+
+  // Fetch level on mount
+  useEffect(() => {
+    const loadLevel = async () => {
+      const levelData = await fetchLevel('addition');
+      const loadedLevel = levelData.currentLevel;
+      setLevel(loadedLevel);
+      const maxNumber = loadedLevel === 1 ? 5 : loadedLevel === 2 ? 10 : 20;
+      setProblem(generateProblem(maxNumber));
+    };
+    loadLevel();
+  }, []);
+
+  // Calculate max number based on level
+  const getMaxNumber = (currentLevel) => {
+    if (currentLevel === 1) return 5;
+    if (currentLevel === 2) return 10;
+    return 20;
+  };
+
   const handleSelect = useCallback((opt) => {
-    if (selected !== null) return;
+    if (selected !== null || showLevelUp) return;
     setSelected(opt);
-    if (opt === problem.answer) {
+    const isCorrect = opt === problem.answer;
+
+    if (isCorrect) {
       setCorrect(true);
       setGrouped(true);
-      setTimeout(() => { 
-        setProblem(generateProblem()); 
-        setSelected(null); 
-        setCorrect(null); 
-        setGrouped(false); 
-      }, 1500);
+
+      setAnswers((prev) => {
+        const newAnswers = [...prev, true];
+
+        setTimeout(async () => {
+          setSelected(null);
+          setCorrect(null);
+          setGrouped(false);
+
+          if (newAnswers.length >= 5) {
+            const accuracy = (newAnswers.filter((a) => a).length / newAnswers.length) * 100;
+            const result = await updateLevel("addition", accuracy);
+            const newLevel = result ? result.currentLevel : levelRef.current;
+            const previousLevel = levelRef.current;
+            setLevel(newLevel);
+            setAnswers([]);
+            if (result && newLevel > previousLevel) {
+              setShowLevelUp(newLevel);
+              setTimeout(() => setShowLevelUp(false), 3000);
+            }
+            const maxNumber = getMaxNumber(newLevel);
+            setProblem(generateProblem(maxNumber));
+          } else {
+            const maxNumber = getMaxNumber(levelRef.current);
+            setProblem(generateProblem(maxNumber));
+          }
+        }, 1500);
+
+        return newAnswers;
+      });
     } else {
       setCorrect(false);
-      setTimeout(() => { 
-        setSelected(null); 
-        setCorrect(null); 
-      }, 800);
+
+      setAnswers((prev) => {
+        const newAnswers = [...prev, false];
+
+        setTimeout(async () => {
+          setSelected(null);
+          setCorrect(null);
+
+          if (newAnswers.length >= 5) {
+            const accuracy = (newAnswers.filter((a) => a).length / newAnswers.length) * 100;
+            const result = await updateLevel("addition", accuracy);
+            const newLevel = result ? result.currentLevel : levelRef.current;
+            const previousLevel = levelRef.current;
+            setLevel(newLevel);
+            setAnswers([]);
+            if (result && newLevel > previousLevel) {
+              setShowLevelUp(newLevel);
+              setTimeout(() => setShowLevelUp(false), 3000);
+            }
+          }
+        }, 800);
+
+        return newAnswers;
+      });
     }
-  }, [selected, problem.answer]);
+  }, [selected, problem.answer, showLevelUp]);
 
   return (
     <JungleLayout title="Addition with Monkeys">
+      {showLevelUp && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 animate-fade-in">
+          <div className="bg-card border-2 border-accent rounded-lg p-8 text-center shadow-2xl">
+            <div className="text-4xl font-bold text-accent mb-4 animate-bounce">
+               Level Up! 
+            </div>
+            <div className="text-2xl font-bold text-card-foreground">
+              Moving to Level {showLevelUp}
+            </div>
+          </div>
+        </div>
+      )}
       <div className="game-area w-full max-w-xl p-8 opacity-0 animate-fade-in-up">
 
         <svg viewBox="0 0 400 24" className="w-full mb-2">
@@ -112,6 +199,7 @@ const AdditionGame = () => {
         </div>
         {correct === true && <div className="text-center mt-4 font-bold text-accent text-lg">Correct!</div>}
         {correct === false && <div className="text-center mt-4 font-bold text-card-foreground text-lg">Try again!</div>}
+        <div className="text-center mt-2 text-sm text-muted-foreground">Level {level}</div>
       </div>
     </JungleLayout>
   );
