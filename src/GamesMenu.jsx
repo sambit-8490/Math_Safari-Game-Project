@@ -146,25 +146,6 @@ const GamesMenu = () => {
   return (
     <JungleLayout showBack={false}>
       <div className="w-full max-w-4xl relative">
-        {/* Corner vines */}
-        <svg className="absolute -top-12 -left-6 w-32 h-40 opacity-60 pointer-events-none" viewBox="0 0 100 130">
-          <path d="M0 0 Q15 25 8 50 Q2 70 12 90 Q18 105 10 120" stroke="hsl(130,50%,28%)" strokeWidth="3.5" fill="none" />
-          <path d="M20 0 Q30 20 22 45 Q16 60 25 80" stroke="hsl(130,45%,32%)" strokeWidth="2.5" fill="none" />
-          <ellipse cx="10" cy="35" rx="12" ry="6" fill="hsl(130,50%,36%)" transform="rotate(-25,10,35)" />
-          <ellipse cx="5" cy="60" rx="10" ry="5" fill="hsl(130,48%,40%)" transform="rotate(15,5,60)" />
-          <ellipse cx="15" cy="85" rx="11" ry="5" fill="hsl(130,52%,34%)" transform="rotate(-20,15,85)" />
-          <ellipse cx="22" cy="50" rx="9" ry="4" fill="hsl(130,55%,38%)" transform="rotate(10,22,50)" />
-          <ellipse cx="8" cy="105" rx="10" ry="5" fill="hsl(130,48%,36%)" transform="rotate(25,8,105)" />
-        </svg>
-        <svg className="absolute -top-12 -right-6 w-32 h-40 opacity-60 pointer-events-none" viewBox="0 0 100 130">
-          <path d="M100 0 Q85 25 92 50 Q98 70 88 90 Q82 105 90 120" stroke="hsl(130,50%,28%)" strokeWidth="3.5" fill="none" />
-          <path d="M80 0 Q70 20 78 45 Q84 60 75 80" stroke="hsl(130,45%,32%)" strokeWidth="2.5" fill="none" />
-          <ellipse cx="90" cy="35" rx="12" ry="6" fill="hsl(130,50%,36%)" transform="rotate(25,90,35)" />
-          <ellipse cx="95" cy="60" rx="10" ry="5" fill="hsl(130,48%,40%)" transform="rotate(-15,95,60)" />
-          <ellipse cx="85" cy="85" rx="11" ry="5" fill="hsl(130,52%,34%)" transform="rotate(20,85,85)" />
-          <ellipse cx="78" cy="50" rx="9" ry="4" fill="hsl(130,55%,38%)" transform="rotate(-10,78,50)" />
-          <ellipse cx="92" cy="105" rx="10" ry="5" fill="hsl(130,48%,36%)" transform="rotate(-25,92,105)" />
-        </svg>
 
         <div className="wooden-sign text-2xl md:text-3xl mb-8 mx-auto w-fit opacity-0 animate-fade-in-up">
           Choose a Game
