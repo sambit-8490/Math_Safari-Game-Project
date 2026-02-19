@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import JungleLayout from "./components/JungleLayout";
 
 const generateProblem = () => {
@@ -43,12 +43,22 @@ const stonePositions = [
   { x: 290, y: 465 },
 ];
 
-const PathMonkey = ({ stoneIndex }) => {
-  const pos = stonePositions[stoneIndex - 1];
+const PathMonkey = ({ stoneIndex, isDragging, onMouseDown, position, dragOffset }) => {
+  const pos = position || stonePositions[stoneIndex - 1];
   if (!pos) return null;
+  
+  // Apply drag offset if dragging
+  const displayPos = isDragging && dragOffset
+    ? { x: pos.x + dragOffset.x, y: pos.y + dragOffset.y }
+    : pos;
+  
   return (
-    <g className="transition-all duration-500 ease-in-out">
-      <g transform={`translate(${pos.x - 16}, ${pos.y - 48})`}>
+    <g 
+      onMouseDown={onMouseDown}
+      style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
+      className="monkey-group"
+    >
+      <g transform={`translate(${displayPos.x - 16}, ${displayPos.y - 48})`}>
         <ellipse cx="16" cy="28" rx="8" ry="10" fill="hsl(30,50%,40%)" />
         <ellipse cx="16" cy="30" rx="5.5" ry="6.5" fill="hsl(30,55%,56%)" />
         <circle cx="16" cy="11" r="9" fill="hsl(30,50%,42%)" />
@@ -79,9 +89,15 @@ const NumberPath = () => {
   const [correct, setCorrect] = useState(null);
   const [monkeyAt, setMonkeyAt] = useState(problem.monkeyPos);
   const [hopping, setHopping] = useState(false);
+  
+  // Drag and drop states
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(null);
+  const svgRef = useRef(null);
+  const startMousePosRef = useRef(null);
 
   const handleClick = useCallback((num) => {
-    if (selected !== null || hopping) return;
+    if (selected !== null || hopping || isDragging) return;
     setSelected(num);
     if (num === problem.answer) {
       setCorrect(true);
@@ -102,7 +118,123 @@ const NumberPath = () => {
         setCorrect(null); 
       }, 800);
     }
-  }, [selected, problem.answer, hopping]);
+  }, [selected, problem.answer, hopping, isDragging]);
+
+  // Get SVG coordinates from mouse event
+  const getSVGCoordinates = useCallback((e) => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    
+    const point = svg.createSVGPoint();
+    point.x = e.clientX;
+    point.y = e.clientY;
+    const ctm = svg.getScreenCTM();
+    return point.matrixTransform(ctm.inverse());
+  }, []);
+
+  // handle mouse down 
+  const handleMouseDown = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (hopping || correct === true) return;
+    
+    const svgPoint = getSVGCoordinates(e);
+    if (!svgPoint) return;
+    
+    const monkeyPos = stonePositions[monkeyAt - 1];
+    
+    // calculate offset from monkey center
+    setDragOffset({
+      x: svgPoint.x - monkeyPos.x,
+      y: svgPoint.y - monkeyPos.y
+    });
+    
+    startMousePosRef.current = { x: svgPoint.x, y: svgPoint.y };
+    setIsDragging(true);
+  }, [hopping, correct, monkeyAt, getSVGCoordinates]);
+
+  // handle mouse move during drag
+  const handleMouseMove = useCallback((e) => {
+    if (!isDragging || !dragOffset) return;
+    e.preventDefault();
+    
+    const svgPoint = getSVGCoordinates(e);
+    if (!svgPoint) return;
+    
+    // Update drag offset based on mouse movement
+    setDragOffset({
+      x: svgPoint.x - stonePositions[monkeyAt - 1].x,
+      y: svgPoint.y - stonePositions[monkeyAt - 1].y
+    });
+  }, [isDragging, dragOffset, monkeyAt, getSVGCoordinates]);
+
+  // handle the mouse up - drop the monkey
+  const handleMouseUp = useCallback((e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    
+    const svgPoint = getSVGCoordinates(e);
+    if (!svgPoint) {
+      setIsDragging(false);
+      setDragOffset(null);
+      return;
+    }
+    
+    // Find the nearest stone
+    let nearestStone = null;
+    let minDistance = 30; // Snap distance
+    
+    stonePositions.forEach((pos, index) => {
+      const distance = Math.sqrt(
+        Math.pow(svgPoint.x - pos.x, 2) + 
+        Math.pow(svgPoint.y - pos.y, 2)
+      );
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearestStone = index + 1;
+      }
+    });
+    
+    // Check if dropped on correct stone
+    if (nearestStone === problem.answer) {
+      setCorrect(true);
+      setHopping(true);
+      setMonkeyAt(nearestStone);
+      setTimeout(() => {
+        const next = generateProblem();
+        setProblem(next);
+        setMonkeyAt(next.monkeyPos);
+        setSelected(null);
+        setCorrect(null);
+        setHopping(false);
+      }, 1500);
+    }
+    // If dropped on wrong stone or no stone, just snap back 
+    
+    // Reset drag state
+    setIsDragging(false);
+    setDragOffset(null);
+    startMousePosRef.current = null;
+  }, [isDragging, problem.answer, getSVGCoordinates]);
+
+  // Add global event listeners when dragging
+  useEffect(() => {
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+      
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [isDragging, handleMouseMove, handleMouseUp]);
+
+  // Prevent default drag behavior on the whole SVG
+  const handleDragStart = useCallback((e) => {
+    e.preventDefault();
+  }, []);
 
   return (
     <JungleLayout title="Jungle Number Path">
@@ -114,7 +246,13 @@ const NumberPath = () => {
         </div>
 
         <div className="relative mx-auto mb-4" style={{ maxWidth: '480px' }}>
-          <svg viewBox="0 0 460 520" className="w-full">
+          <svg 
+            ref={svgRef}
+            viewBox="0 0 460 520" 
+            className="w-full select-none"
+            style={{ userSelect: 'none' }}
+            onDragStart={handleDragStart}
+          >
             {/* Path lines */}
             {stonePositions.map((pos, i) => {
               if (i === 0) return null;
@@ -133,14 +271,18 @@ const NumberPath = () => {
               );
             })}
 
-            {/* Stones */}
+            {/* Stones - make them clickable for the original functionality */}
             {stonePositions.map((pos, i) => {
               const num = i + 1;
-              const isMonkeyHere = num === monkeyAt;
+              const isMonkeyHere = num === monkeyAt && !isDragging;
               const isAnswer = num === problem.answer && correct === true;
               const isWrong = num === selected && correct === false;
               return (
-                <g key={num} onClick={() => handleClick(num)} className="cursor-pointer">
+                <g 
+                  key={num} 
+                  onClick={() => !isDragging && handleClick(num)} 
+                  className="cursor-pointer"
+                >
                   <circle
                     cx={pos.x}
                     cy={pos.y}
@@ -164,6 +306,7 @@ const NumberPath = () => {
                     fontWeight="bold"
                     fontFamily="Fredoka"
                     fill={isAnswer ? 'white' : 'hsl(30,40%,18%)'}
+                    pointerEvents="none"
                   >
                     {num}
                   </text>
@@ -178,7 +321,12 @@ const NumberPath = () => {
               </radialGradient>
             </defs>
 
-            <PathMonkey stoneIndex={monkeyAt} />
+            <PathMonkey 
+              stoneIndex={monkeyAt} 
+              isDragging={isDragging}
+              onMouseDown={handleMouseDown}
+              dragOffset={dragOffset}
+            />
 
             <text x={stonePositions[0].x} y={stonePositions[0].y - 30} textAnchor="middle" fontSize="10" fill="hsl(130,40%,30%)" fontWeight="bold" fontFamily="Fredoka">START</text>
             <text x={stonePositions[19].x} y={stonePositions[19].y + 35} textAnchor="middle" fontSize="10" fill="hsl(130,40%,30%)" fontWeight="bold" fontFamily="Fredoka">FINISH</text>
